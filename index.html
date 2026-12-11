@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Kent Laurence Catubig, 2nd year BSIT student and aspiring front-end developer. One project: a working pocket calculator built with plain HTML, CSS and JavaScript.">
+<title>Kent Laurence Catubig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="lattice" aria-hidden="true"></canvas>
+<div class="hx" id="hx" hidden></div>
+<div class="hy" id="hy" hidden></div>
+<div class="tag" id="tag" hidden></div>
+
+<header class="bar">
+  <a class="brand" href="#s1" aria-label="Back to the first sheet"><span data-cfg="mark">KC</span></a>
+  <nav aria-label="Sheet index">
+    <ol class="nav">
+      <li><a href="#s1"><b>01</b><span>Home</span></a></li>
+      <li><a href="#s2"><b>02</b><span>Profile</span></a></li>
+      <li><a href="#s3"><b>03</b><span>Skills</span></a></li>
+      <li><a href="#s4"><b>04</b><span>Project</span></a></li>
+      <li><a href="#s5"><b>05</b><span>Contact</span></a></li>
+    </ol>
+  </nav>
+  <button class="chip" id="theme" type="button" aria-pressed="false"><i class="sw"></i><span id="themeLbl">Blueprint</span></button>
+</header>
+
+<main>
+
+  <!-- SHEET 01 -->
+  <section class="sheet" id="s1" aria-label="Introduction">
+    <div class="frame">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="kicker mono"><i class="dot"></i>Open to work · Junior front-end role</p>
+          <h1 class="name" aria-label="Kent Catubig">
+            <span class="line" data-name="first">Kent</span>
+            <span class="line" data-name="last">Catubig</span>
+          </h1>
+          <p class="lede">I'm a second year IT student. I make functional websites with the use of HTML, CSS, JavaScript.</p>
+          <div class="cta">
+            <a class="btn" href="#s4">See the project</a>
+            <button class="btn ghost" type="button" data-copy>Copy email</button>
+          </div>
+        </div>
+        <figure class="dial">
+          <svg id="dialsvg" viewBox="0 0 400 400" role="img" aria-label="Compass dial. The needle points at your cursor.">
+            <g>
+              <circle class="draw" pathLength="1" cx="200" cy="200" r="192" style="--d:.1s"/>
+              <circle class="draw" pathLength="1" cx="200" cy="200" r="122" style="--d:.5s"/>
+              <circle class="draw" pathLength="1" cx="200" cy="200" r="74" style="--d:.8s"/>
+              <line class="draw" pathLength="1" x1="200" y1="8" x2="200" y2="392" style="--d:1s"/>
+              <line class="draw" pathLength="1" x1="8" y1="200" x2="392" y2="200" style="--d:1.15s"/>
+              <g id="ticks"></g>
+            </g>
+            <g id="needle">
+              <line class="nl" x1="200" y1="200" x2="200" y2="34"/>
+              <path class="nt" d="M200 16 L190 44 L210 44 Z"/>
+            </g>
+            <circle class="hub" cx="200" cy="200" r="30"/>
+            <text class="hubtxt" x="200" y="210" text-anchor="middle">{ }</text>
+          </svg>
+          <figcaption class="bearing mono">BEARING <b id="brg">000</b>° · TARGET: CURSOR</figcaption>
+        </figure>
+      </div>
+      <dl class="tb">
+        <div><dt>Drawing</dt><dd>Portfolio</dd></div>
+        <div><dt>Revision</dt><dd> Dec 2026</dd></div> 
+        <div><dt>Sheet</dt><dd>1 of 5</dd></div>
+        <div><dt>Status</dt><dd><i class="dot"></i>Available</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SHEET 02 -->
+  <section class="sheet" id="s2" aria-label="Profile">
+    <div class="frame">
+      <header class="sheet-head">
+        <span class="num">02</span>
+        <h2>about me</h2>
+        <span class="of mono">Sheet 2 of 5</span>
+      </header>
+      <div class="two">
+        <div class="ident">
+          <figure class="portrait" id="portrait">
+            <div class="pic">
+              <img src="images/photo.jpg" alt="Portrait of Kent Laurence Catubig in a graduation toga" width="400" height="500" decoding="async">
+              <span class="fallback" aria-hidden="true">KC</span>
+              <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+            </div>
+            <figcaption class="mono"><b>FIG. 02</b><span>Portrait · 4:5</span></figcaption>
+          </figure>
+          <p class="statement">I'm Kent Laurence P. Catubig <em>2nd YEAR Student</em></p>
+        </div>
+        <div class="profile-body">
+          <p>I'm a second year Bachelor of Science in Information Technology (BSIT) student learning how to build clean, interactive websites using HTML, CSS, and JavaScript.</p>
+          <p>I enjoy turning ideas into working projects while sharpening my front-end skills. This portfolio is a part of my practice including the interactive background and the working calculator.</p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Front-end, UI engineering</dd></div>
+            <div><dt>Languages</dt><dd>HTML, CSS, JavaScript</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 03 -->
+  <section class="sheet" id="s3" aria-label="Skills">
+    <div class="frame">
+      <header class="sheet-head">
+        <span class="num">03</span>
+        <h2>Skills</h2>
+        <span class="of mono">Sheet 3 of 5</span>
+      </header>
+      <div class="bom" role="table" aria-label="Skills and how well I know them">
+        <div class="row head" role="row">
+          <span role="columnheader">No.</span>
+          <span role="columnheader">Material</span>
+          <span role="columnheader">Used for</span>
+          <span role="columnheader">Fit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 04 -->
+  <section class="sheet" id="s4" aria-label="Project">
+    <div class="frame">
+      <header class="sheet-head">
+        <span class="num">04</span>
+        <h2>The project</h2>
+        <span class="of mono">Sheet 4 of 5</span>
+      </header>
+      <p class="proj-intro"><b>KC Calculator.</b> Built with plain HTML, CSS and JavaScript. Press the keys or your keyboard.</p>
+
+      <div class="calc-grid">
+        <div class="stage" id="stage">
+          <div class="calc" id="calc" data-hl="">
+            <div class="layer shell"><span class="tagc">C</span></div>
+            <div class="layer plate" id="plate">
+              <span class="tagc">B</span>
+              <button class="key fn" type="button" data-k="C" aria-label="Clear">C</button>
+              <button class="key fn" type="button" data-k="B" aria-label="Backspace">⌫</button>
+              <button class="key fn" type="button" data-k="%" aria-label="Percent">%</button>
+              <button class="key op" type="button" data-k="/" aria-label="Divide">÷</button>
+              <button class="key" type="button" data-k="7">7</button>
+              <button class="key" type="button" data-k="8">8</button>
+              <button class="key" type="button" data-k="9">9</button>
+              <button class="key op" type="button" data-k="*" aria-label="Multiply">×</button>
+              <button class="key" type="button" data-k="4">4</button>
+              <button class="key" type="button" data-k="5">5</button>
+              <button class="key" type="button" data-k="6">6</button>
+              <button class="key op" type="button" data-k="-" aria-label="Subtract">−</button>
+              <button class="key" type="button" data-k="1">1</button>
+              <button class="key" type="button" data-k="2">2</button>
+              <button class="key" type="button" data-k="3">3</button>
+              <button class="key op" type="button" data-k="+" aria-label="Add">+</button>
+              <button class="key fn" type="button" data-k="N" aria-label="Plus or minus">±</button>
+              <button class="key" type="button" data-k="0">0</button>
+              <button class="key" type="button" data-k=".">.</button>
+              <button class="key eq" type="button" data-k="=" aria-label="Equals">=</button>
+            </div>
+            <div class="layer glass">
+              <span class="tagc">A</span>
+              <span class="model mono">KC Calculator</span>
+              <div class="readout">
+                <div class="expr mono" id="expr" aria-hidden="true"></div>
+                <output class="big" id="big" aria-live="polite"><span class="sr" id="bigSr">0</span><span id="bigCh" aria-hidden="true"></span></output>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="paper">
+            <h4>KC-100 · Tape</h4>
+            <ol class="tape" id="tape" aria-label="Calculation history"></ol>
+          </div>
+          <div class="ctrl">
+            <button class="btn ghost sm" id="explode" type="button" aria-pressed="false">Exploded view</button>
+            <button class="btn ghost sm" id="sound" type="button" aria-pressed="false">Sound off</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 05 -->
+  <section class="sheet" id="s5" aria-label="Contact">
+    <div class="frame">
+      <header class="sheet-head">
+        <span class="num">05</span>
+        <h2>Contact</h2>
+        <span class="of mono">Sheet 5 of 5</span>
+      </header>
+      <p class="big-cta">Let's work <span class="out">together</span></p>
+      <div class="contact-row">
+        <code class="mail" id="mail" data-cfg="email">kentlaurence.catubig@nmsc.edu.ph</code>
+        <button class="btn" type="button" data-copy>Copy email</button>
+        <a class="btn ghost" data-cfg="github" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" data-cfg="instagram" href="https://www.instagram.com/transcen_dence" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <dl class="tb">
+        <div><dt>End of set</dt><dd>5 sheets</dd></div>
+        <div><dt>Built with</dt><dd>HTML · CSS · JS</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
